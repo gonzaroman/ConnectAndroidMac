@@ -89,7 +89,6 @@ private struct DropHint: View {
 private struct Sidebar: View {
     @Environment(DeviceStore.self) private var store
     @Environment(Navigation.self) private var navigation
-    @Environment(UpdateChecker.self) private var updates
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -110,10 +109,7 @@ private struct Sidebar: View {
                 row(store.storages.count == 1 ? L("Files") : s.name, s.isRemovable ? "sdcard" : "folder.fill", .files(s.id))
             }
             Spacer()
-            if let v = updates.newVersion {
-                Link(destination: updates.page) { Label(L("Version %@ is available", v), systemImage: "arrow.down.circle.fill") }
-                    .font(.callout).padding(10)
-            }
+            UpdateButton().padding(10)
             SettingsMenu().padding(10)
         }
         .padding(.horizontal, 10).padding(.top, 18)

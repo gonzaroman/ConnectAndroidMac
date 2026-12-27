@@ -6,13 +6,14 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopoverDelegate {
     let store = DeviceStore()
     let navigation = Navigation()
-    let updates = UpdateChecker()
+    private(set) lazy var updater = Updater { [store] in store.transfers.isBusy }
     private var statusItem: NSStatusItem!
     private let popover = NSPopover()
     private var window: NSWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = MainMenu.make()
+        NSApp.mainMenu?.items.first?.submenu?.item(withTitle: L("Check for updates…"))?.target = updater
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.target = self
         statusItem.button?.action = #selector(togglePopover)
@@ -26,7 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         store.start()
         if let demo = Demo.section { navigation.section = demo }
         if !atLogin { showWindow(activate: true) }
-        updates.check()
+        updater.start()
     }
 
     private func followPhase() {
@@ -52,7 +53,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
             self?.popover.performClose(nil)
             if let section { self?.navigation.section = section }
             self?.showWindow(activate: true)
-        }).environment(store).environment(updates)
+        }).environment(store).environment(updater)
         let host = NSHostingController(rootView: panel)
         host.sizingOptions = .preferredContentSize
         popover.contentViewController = host
@@ -64,7 +65,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     func showWindow(activate: Bool) {
         if window == nil {
-            let root = RootView().environment(store).environment(navigation).environment(updates).tint(.brand)
+            let root = RootView().environment(store).environment(navigation).environment(updater).tint(.brand)
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1040, height: 700),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
             w.title = AppInfo.name
@@ -135,7 +136,8 @@ enum MainMenu {
             main.addItem(item)
         }
         add(AppInfo.name, [
-            (L("About %@", AppInfo.name), #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""), nil,
+            (L("About %@", AppInfo.name), #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""),
+            (L("Check for updates…"), #selector(Updater.checkNow), ""), nil,
             (L("Hide %@", AppInfo.name), #selector(NSApplication.hide(_:)), "h"), nil,
             (L("Quit %@", AppInfo.name), #selector(NSApplication.terminate(_:)), "q"),
         ])
@@ -149,29 +151,5 @@ enum MainMenu {
             (L("Minimize"), #selector(NSWindow.performMiniaturize(_:)), "m"),
         ])
         return main
-    }
-}
-
-@MainActor @Observable
-final class UpdateChecker {
-    private(set) var newVersion: String?
-    let page = URL(string: "https://github.com/\(AppInfo.repository)/releases/latest")!
-
-    func check() {
-        guard Demo.requested == nil else { return }
-        Task {
-            while true {
-                if let v = await Self.latest(), v.compare(AppInfo.version, options: .numeric) == .orderedDescending { newVersion = v }
-                try? await Task.sleep(for: .seconds(86_400))
-            }
-        }
-    }
-
-    private static func latest() async -> String? {
-        struct Release: Decodable { var tag_name: String }
-        let url = URL(string: "https://api.github.com/repos/\(AppInfo.repository)/releases/latest")!
-        guard let (data, response) = try? await URLSession.shared.data(from: url), (response as? HTTPURLResponse)?.statusCode == 200,
-              let r = try? JSONDecoder().decode(Release.self, from: data) else { return nil }
-        return r.tag_name.trimmingCharacters(in: CharacterSet(charactersIn: "v"))
     }
 }

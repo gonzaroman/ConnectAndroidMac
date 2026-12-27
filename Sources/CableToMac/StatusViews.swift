@@ -112,19 +112,30 @@ struct PhoneDrawing: View {
     }
 }
 
+/// Only there when there is a new version.
+struct UpdateButton: View {
+    @Environment(Updater.self) private var updater
+
+    var body: some View {
+        if updater.isInstalling {
+            HStack(spacing: 8) { ProgressView().controlSize(.small); Text(L("Updating…")) }.font(.callout)
+        } else if let v = updater.available?.version {
+            Button { updater.ask() } label: { Label(L("Update to %@", v), systemImage: "arrow.down.circle.fill") }
+                .buttonStyle(.borderless).tint(.brand).font(.callout)
+        }
+    }
+}
+
 /// Under the menu bar icon.
 struct MenuPanel: View {
     @Environment(DeviceStore.self) private var store
-    @Environment(UpdateChecker.self) private var updates
     var open: (Navigation.Section?) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             if store.isReady { ready } else { status }
             if store.transfers.isBusy { TransferSummary() }
-            if let v = updates.newVersion {
-                Link(destination: updates.page) { Label(L("Version %@ is available", v), systemImage: "arrow.down.circle.fill") }.font(.callout)
-            }
+            UpdateButton()
             Divider()
             HStack {
                 Button(L("Open window")) { open(nil) }

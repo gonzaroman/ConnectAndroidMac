@@ -65,7 +65,7 @@ No. Android has no trash over USB, so deleting is permanent. The app always asks
 
 ## Privacy
 
-Everything goes through the cable. No accounts, ads or statistics. It only goes online to ask GitHub whether there is a new version.
+Everything goes through the cable. No accounts, ads or statistics. It only goes online to ask GitHub whether there is a new version, which you can install with one click, and you can turn that off.
 
 ## Build from source
 

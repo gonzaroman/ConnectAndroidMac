@@ -6,6 +6,8 @@ struct SettingsMenu: View {
     @Environment(DeviceStore.self) private var store
     @State private var showInFinder = Settings.showInFinder
     @State private var notify = Settings.notify
+    @Environment(Updater.self) private var updater
+    @State private var checkForUpdates = Settings.checkForUpdates
     @State private var atLogin = SMAppService.mainApp.status == .enabled
 
     var body: some View {
@@ -22,6 +24,9 @@ struct SettingsMenu: View {
             Button(L("Folder for photos: %@…", Settings.photoFolderName)) {
                 if let url = Panels.folder(L("Choose where to keep the photos")) { Settings.photoFolder = url }
             }
+            Divider()
+            Toggle(L("Look for updates automatically"), isOn: $checkForUpdates)
+            Button(L("Check for updates…")) { updater.checkNow() }
         } label: { Image(systemName: "gearshape") }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
@@ -33,6 +38,7 @@ struct SettingsMenu: View {
             Settings.showInFinder = showInFinder
             if showInFinder { Task { try? await store.mountDisk() } } else { store.unmountDisk() }
         }
+        .onChange(of: checkForUpdates) { Settings.checkForUpdates = checkForUpdates }
         .onChange(of: notify) { Settings.notify = notify }
     }
 }

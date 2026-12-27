@@ -41,7 +41,7 @@ Probado con Xiaomi 14T y Xiaomi Mi 10 Lite 5G. Debería funcionar con cualquier 
 
 ## Privacidad
 
-Todo va por el cable. La app no tiene cuentas, anuncios ni estadísticas. Solo se conecta a internet para preguntar a GitHub si hay una versión nueva.
+Todo va por el cable. La app no tiene cuentas, anuncios ni estadísticas. Solo se conecta a internet para preguntar a GitHub si hay una versión nueva, que se instala con un clic, y se puede desactivar.
 
 ## Licencia
 

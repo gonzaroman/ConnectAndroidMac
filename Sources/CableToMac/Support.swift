@@ -27,6 +27,8 @@ enum Settings {
     @UserDefault("openOnConnect", true) static var openOnConnect: Bool
     @UserDefault("notify", true) static var notify: Bool
     @UserDefault("showInFinder", true) static var showInFinder: Bool
+    @UserDefault("checkForUpdates", true) static var checkForUpdates: Bool
+    @UserDefault("toldVersion", "") static var toldVersion: String
     @UserDefault("photoFolder", "") private static var photoFolderPath: String
 
     static var photoFolder: URL {
