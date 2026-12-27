@@ -35,7 +35,7 @@ Eliminar del móvil es definitivo: Android no tiene papelera por USB. La app sie
 
 - Hay cables que solo cargan. Prueba con otro.
 - Desbloquea el móvil y revisa que esté en «Transferencia de archivos».
-- Cierra otras apps de este tipo (MacDroid, Android File Transfer, OpenMTP): solo una puede usar el móvil a la vez.
+- Cierra otras apps de este tipo: solo una puede usar el móvil a la vez.
 
 Probado con Xiaomi 14T y Xiaomi Mi 10 Lite 5G. Debería funcionar con cualquier Android; [cuéntame](https://github.com/gonzaroman/ConnectAndroidMac/issues) qué tal va con el tuyo.
 

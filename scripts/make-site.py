@@ -18,7 +18,7 @@ T = dict(
     fine="Free and open source. macOS 14 or later, Apple silicon and Intel.",
     hero=("connect-android-to-mac", "CableToMac showing a connected Android phone: battery, storage and latest photos"),
     why="Plug in an iPhone and your Mac shows it. Plug in an Android and nothing happens.",
-    why2="Finder can't read the protocol Android uses to share files over USB. CableToMac can, so your phone appears as soon as you connect it. Google's own app for this, Android File Transfer, is no longer available.",
+    why2="Finder can't read the protocol Android uses to share files over USB. CableToMac can, so your phone appears as soon as you connect it.",
     rows=[
         ("Transfer photos from Android to Mac", "“Import new” copies only the photos and videos you haven't saved yet, sorted into folders by month. Or browse the whole gallery, play videos without copying them, and drag what you want to Finder.", ("transfer-photos-from-android-to-mac", "Android photo gallery on a Mac, sorted by month")),
         ("Manage the files on your phone", "Create folders, rename, delete, and copy in both directions by dragging. Files over 4 GB work too. Deleting is permanent on Android, so the app always asks first.", ("android-file-manager-for-mac", "Folders of an Android phone in CableToMac's file manager")),
@@ -33,7 +33,7 @@ T = dict(
     faq_h="Questions",
     faq=[
         ("Why doesn't my Android phone show up on my Mac?", "Finder doesn't support MTP, the protocol Android uses to share files over USB, so it shows nothing. You need an app that does. If the phone doesn't show up in CableToMac either, try another cable, unlock the phone, check that it is set to “File transfer”, and quit similar apps, because only one can use the phone at a time."),
-        ("Is it an alternative to Android File Transfer?", "Yes. It does the same job, moving files over a USB cable, and adds a photo gallery, importing only what's new, and access from Finder."),
+        ("How do I transfer photos from Android to Mac?", "Connect the phone with a USB cable, open CableToMac and click “Import new”. It copies the photos and videos you haven't saved yet to your Pictures folder, sorted by month. You can also pick some in the gallery and drag them to Finder."),
         ("Does it work with Samsung, Pixel or Xiaomi?", "It should work with any Android phone that offers “File transfer”. So far it is tested with a Xiaomi 14T and a Xiaomi Mi 10 Lite 5G. If you try another one, tell us on GitHub how it goes."),
         ("Do I need USB debugging, or an app on the phone?", "No. Nothing to install or change on the phone. Just the cable."),
         ("How fast is it?", "About 39 MB/s from phone to Mac and 24 MB/s from Mac to phone, copying a 4.4 GB file with a Xiaomi Mi 10 Lite 5G. It depends on the phone and the cable."),

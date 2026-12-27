@@ -5,7 +5,7 @@
 
 ![Android phone connected to a Mac: battery, storage and latest photos](docs/screenshots/connect-android-to-mac.png)
 
-When you connect an iPhone, your Mac shows it. When you connect an Android phone, nothing happens. CableToMac fixes that: a native Mac app that shows your phone as soon as you plug it in, and an alternative to Google's discontinued Android File Transfer.
+When you connect an iPhone, your Mac shows it. When you connect an Android phone, nothing happens. CableToMac fixes that: a native Mac app that shows your phone as soon as you plug it in.
 
 ## Install
 
@@ -45,7 +45,7 @@ Finder doesn't support MTP, the protocol Android uses to share files over USB, s
 
 - Some cables only charge. Try another one.
 - Unlock the phone and check that it is set to “File transfer”.
-- Quit similar apps (MacDroid, Android File Transfer, OpenMTP): only one can use the phone at a time.
+- Quit similar apps: only one can use the phone at a time.
 
 ### Does it work with Samsung, Pixel, Xiaomi…?
 
