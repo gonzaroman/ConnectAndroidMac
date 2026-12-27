@@ -282,7 +282,7 @@ final class DeviceStore {
         case .none: phase = .noPhone
         case .charge: phase = .chargeOnly(name: "Pixel 9")
         case .locked: phase = .locked(name: "Pixel 9")
-        case .busy: phase = .busy(name: "Pixel 9", owner: "MacDroid")
+        case .busy: phase = .busy(name: "Pixel 9", owner: "Another app")
         case .ready: connect(name: "Pixel 9") { try MTPSession(transport: Demo.phone()) }
         }
         if demo != .ready { onReady() }
