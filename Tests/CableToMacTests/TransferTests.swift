@@ -3,7 +3,7 @@ import AppKit
 import ImageIO
 import UniformTypeIdentifiers
 import XCTest
-@testable import ConnectAndroidMac
+@testable import CableToMac
 @testable import MTPKit
 
 @MainActor
@@ -103,16 +103,16 @@ final class TransferTests: XCTestCase {
 
     // MARK: With a real phone
 
-    /// CONNECTANDROIDMAC_PHONE=1 swift test --filter testRealPhone
+    /// CABLETOMAC_PHONE=1 swift test --filter testRealPhone
     /// Works inside a folder it creates in DCIM and removes; reads nothing else.
     func testRealPhone() async throws {
-        guard ProcessInfo.processInfo.environment["CONNECTANDROIDMAC_PHONE"] != nil else { throw XCTSkip("needs a phone") }
+        guard ProcessInfo.processInfo.environment["CABLETOMAC_PHONE"] != nil else { throw XCTSkip("needs a phone") }
         guard case .transfer(let id)? = USBRegistry.phones().first?.mode else { return XCTFail("no phone") }
         store.connect(name: "Real") { try await MTPSession.open(interfaceID: id) }
         try await wait("ready", 30) { [self] in store.isReady }
         let session = store.session!, storage = store.storages[0].id
         let dcim = try await session.list(storage: storage, parent: 0).first { $0.name == "DCIM" }!.id
-        let name = "ConnectAndroidMac-test"
+        let name = "CableToMac-test"
         let there = try await session.list(storage: storage, parent: dcim).contains { $0.name == name }
         guard !there else { return XCTFail("\(name) already exists") }
         let folder = try await session.createFolder(name: name, storage: storage, parent: dcim)

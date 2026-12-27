@@ -3,9 +3,9 @@ import SwiftUI
 import MTPKit
 
 enum AppInfo {
-    static let name = "ConnectAndroidMac"
+    static let name = "CableToMac"
     static let repository = "gonzaroman/ConnectAndroidMac"
-    static let bundleID = Bundle.main.bundleIdentifier ?? "com.gonzalo.connectandroidmac"
+    static let bundleID = Bundle.main.bundleIdentifier ?? "com.gonzalo.cabletomac"
     static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
 }
 

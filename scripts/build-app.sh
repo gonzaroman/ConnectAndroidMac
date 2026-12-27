@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds build/ConnectAndroidMac.app.
+# Builds build/CableToMac.app.
 #   scripts/build-app.sh              for this Mac only (fast)
 #   scripts/build-app.sh --universal  Apple silicon and Intel
 #   … --install                       also copies it to /Applications and opens it
@@ -11,7 +11,7 @@ if [[ -z "${DEVELOPER_DIR:-}" && -d /Applications/Xcode.app ]]; then
   export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 fi
 
-NAME=ConnectAndroidMac
+NAME=CableToMac
 APP="build/$NAME.app"
 ARCHS=("$(uname -m)")
 INSTALL=0
@@ -53,7 +53,7 @@ echo "✓ $APP ($(lipo -archs "$APP/Contents/MacOS/$NAME"))"
 
 if [[ $INSTALL == 1 ]]; then
   if pgrep -x "$NAME" >/dev/null; then
-    osascript -e "tell application id \"com.gonzalo.connectandroidmac\" to quit" || true
+    osascript -e "tell application id \"com.gonzalo.cabletomac\" to quit" || true
     for _ in {1..50}; do pgrep -x "$NAME" >/dev/null || break; sleep 0.1; done
   fi
   rm -rf "/Applications/$NAME.app"

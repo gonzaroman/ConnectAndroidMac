@@ -1,11 +1,11 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="ConnectAndroidMac icon"></p>
-<h1 align="center">ConnectAndroidMac: connect Android to Mac</h1>
+<p align="center"><img src="docs/icon.png" width="128" alt="CableToMac icon"></p>
+<h1 align="center">CableToMac: connect Android to Mac</h1>
 <p align="center">Plug your Android phone into your Mac with a USB cable and there it is:<br>transfer photos, manage files, and use it as a disk in Finder.<br><b>Free, open source, and nothing to install on the phone.</b></p>
 <p align="center"><a href="https://github.com/gonzaroman/ConnectAndroidMac/releases/latest"><b>Download for Mac</b></a> · macOS 14 or later · Apple silicon &amp; Intel · <a href="README.es.md">Español</a></p>
 
 ![Android phone connected to a Mac: battery, storage and latest photos](docs/screenshots/connect-android-to-mac.png)
 
-When you connect an iPhone, your Mac shows it. When you connect an Android phone, nothing happens. ConnectAndroidMac fixes that: a native Mac app that shows your phone as soon as you plug it in, and an alternative to Google's discontinued Android File Transfer.
+When you connect an iPhone, your Mac shows it. When you connect an Android phone, nothing happens. CableToMac fixes that: a native Mac app that shows your phone as soon as you plug it in, and an alternative to Google's discontinued Android File Transfer.
 
 ## Install
 
@@ -17,11 +17,11 @@ curl -fsSL https://raw.githubusercontent.com/gonzaroman/ConnectAndroidMac/main/i
 
 It downloads the latest version from this page, checks that it arrived intact and copies it to Applications. No password needed. You can read [install.sh](install.sh) first.
 
-**Or by hand.** Download [ConnectAndroidMac.dmg](https://github.com/gonzaroman/ConnectAndroidMac/releases/latest/download/ConnectAndroidMac.dmg), open it and drag the app to Applications. The first time, macOS will block it, because the app is not registered in Apple's paid program. To open it: try once, go to **System Settings → Privacy & Security** and click **Open Anyway**. You only do this once.
+**Or by hand.** Download [CableToMac.dmg](https://github.com/gonzaroman/ConnectAndroidMac/releases/latest/download/CableToMac.dmg), open it and drag the app to Applications. The first time, macOS will block it, because the app is not registered in Apple's paid program. To open it: try once, go to **System Settings → Privacy & Security** and click **Open Anyway**. You only do this once.
 
 ## How to connect an Android phone to a Mac
 
-1. Open ConnectAndroidMac and plug the phone in with a USB cable.
+1. Open CableToMac and plug the phone in with a USB cable.
 2. If it is only charging, the app tells you what to tap: swipe down, tap the USB notification and choose **File transfer**.
 3. That's it.
 
@@ -41,7 +41,7 @@ It downloads the latest version from this page, checks that it arrived intact an
 
 ### Why doesn't my Android phone show up on my Mac?
 
-Finder doesn't support MTP, the protocol Android uses to share files over USB, so it shows nothing. If the phone doesn't show up in ConnectAndroidMac either:
+Finder doesn't support MTP, the protocol Android uses to share files over USB, so it shows nothing. If the phone doesn't show up in CableToMac either:
 
 - Some cables only charge. Try another one.
 - Unlock the phone and check that it is set to “File transfer”.
@@ -77,4 +77,4 @@ It speaks MTP, the protocol Android uses for file transfer, directly over Apple'
 
 [MIT](LICENSE)
 
-ConnectAndroidMac is an independent project, not affiliated with Google or Apple. Android is a trademark of Google LLC.
+CableToMac is an independent project, not affiliated with Google or Apple. Android is a trademark of Google LLC. Mac is a trademark of Apple Inc.

@@ -56,7 +56,7 @@ public final class PhoneDisk {
         return folder.path
     }
 
-    static let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("ConnectAndroidMac/Disks")
+    static let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("CableToMac/Disks")
 
     /// Always by force: the phone may be gone, and Finder must not be left waiting for it.
     public func unmount() {

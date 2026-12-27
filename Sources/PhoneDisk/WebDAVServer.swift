@@ -16,7 +16,7 @@ public final class WebDAVServer {
         return String(url[..<(url.index(r.upperBound, offsetBy: 8, limitedBy: url.endIndex) ?? url.endIndex)])
     }
 
-    static let marker = "connectandroid-"
+    static let marker = "cabletomac-"
     private let token = marker + UUID().uuidString.lowercased()
     private let queue = DispatchQueue(label: "phone.disk")
     private let tree: PhoneTree

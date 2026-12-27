@@ -1,14 +1,14 @@
 #!/bin/bash
-# Installs the latest ConnectAndroidMac in /Applications:
+# Installs the latest CableToMac in /Applications:
 #   curl -fsSL https://raw.githubusercontent.com/gonzaroman/ConnectAndroidMac/main/install.sh | bash
 # It downloads the release from GitHub, checks its SHA-256, and copies the app. Nothing else, and no password.
 set -euo pipefail
 
 main() {
-  local name=ConnectAndroidMac
-  local base="${CONNECTANDROIDMAC_URL:-https://github.com/gonzaroman/$name/releases/latest/download}"
+  local name=CableToMac
+  local base="${CABLETOMAC_URL:-https://github.com/gonzaroman/ConnectAndroidMac/releases/latest/download}"
   local dest="${INSTALL_DIR:-/Applications}"
-  [[ "$(uname -s)" == Darwin ]] || { echo "ConnectAndroidMac is for macOS only." >&2; exit 1; }
+  [[ "$(uname -s)" == Darwin ]] || { echo "CableToMac is for macOS only." >&2; exit 1; }
   [[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 14 ]] || { echo "macOS 14 Sonoma or later is needed." >&2; exit 1; }
   if [[ ! -w "$dest" ]]; then dest="$HOME/Applications"; mkdir -p "$dest"; fi
 
@@ -23,9 +23,9 @@ main() {
 
   if pgrep -x "$name" >/dev/null; then
     echo "→ Closing the version that is open…"
-    osascript -e 'tell application id "com.gonzalo.connectandroidmac" to quit' >/dev/null 2>&1 || true
+    osascript -e 'tell application id "com.gonzalo.cabletomac" to quit' >/dev/null 2>&1 || true
     for _ in $(seq 100); do pgrep -x "$name" >/dev/null || break; sleep 0.1; done
-    if pgrep -x "$name" >/dev/null; then echo "ConnectAndroidMac is still busy. Quit it and run this again." >&2; exit 1; fi
+    if pgrep -x "$name" >/dev/null; then echo "CableToMac is still busy. Quit it and run this again." >&2; exit 1; fi
   fi
   rm -rf "${dest:?}/$name.app"
   ditto "$tmp/app/$name.app" "$dest/$name.app"

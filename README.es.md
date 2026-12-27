@@ -1,5 +1,5 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Icono de ConnectAndroidMac"></p>
-<h1 align="center">ConnectAndroidMac: conectar Android a Mac</h1>
+<p align="center"><img src="docs/icon.png" width="128" alt="Icono de CableToMac"></p>
+<h1 align="center">CableToMac: conectar Android a Mac</h1>
 <p align="center">Conecta tu Android al Mac con un cable y ahí está: fotos, archivos y su disco en Finder.<br>Gratis, de código abierto y sin instalar nada en el móvil.</p>
 <p align="center"><a href="https://github.com/gonzaroman/ConnectAndroidMac/releases/latest"><b>Descargar</b></a> · macOS 14 o posterior · Apple silicon e Intel · <a href="README.md">English</a></p>
 
@@ -15,11 +15,11 @@ curl -fsSL https://raw.githubusercontent.com/gonzaroman/ConnectAndroidMac/main/i
 
 Descarga la última versión de esta página, comprueba que ha llegado intacta y la copia en Aplicaciones. No pide contraseña. Puedes leer [install.sh](install.sh) antes.
 
-**O a mano.** Descarga [ConnectAndroidMac.dmg](https://github.com/gonzaroman/ConnectAndroidMac/releases/latest/download/ConnectAndroidMac.dmg), ábrelo y arrastra la app a Aplicaciones. La primera vez macOS la bloqueará, porque la app no está registrada en el programa de pago de Apple. Para abrirla: intenta abrirla una vez, ve a **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente**. Solo hace falta una vez.
+**O a mano.** Descarga [CableToMac.dmg](https://github.com/gonzaroman/ConnectAndroidMac/releases/latest/download/CableToMac.dmg), ábrelo y arrastra la app a Aplicaciones. La primera vez macOS la bloqueará, porque la app no está registrada en el programa de pago de Apple. Para abrirla: intenta abrirla una vez, ve a **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente**. Solo hace falta una vez.
 
 ## Usar
 
-1. Abre ConnectAndroidMac y conecta el móvil con un cable.
+1. Abre CableToMac y conecta el móvil con un cable.
 2. Si solo está cargando, la app te dice qué tocar: baja las notificaciones, toca la de USB y elige **Transferencia de archivos**.
 3. Listo.
 
@@ -47,4 +47,4 @@ Todo va por el cable. La app no tiene cuentas, anuncios ni estadísticas. Solo s
 
 [MIT](LICENSE)
 
-ConnectAndroidMac es un proyecto independiente, sin relación con Google ni Apple. Android es una marca de Google LLC.
+CableToMac es un proyecto independiente, sin relación con Google ni Apple. Android es una marca de Google LLC. Mac es una marca de Apple Inc.

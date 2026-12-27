@@ -19,7 +19,7 @@ func sha(_ url: URL) throws -> String {
 
 /// `write [size…]`: copies files there and back inside a folder it creates and removes. Touches nothing else.
 func writeTest(_ s: MTPSession, _ storage: UInt32, sizes: [Int]) async throws {
-    let name = "ConnectAndroidMac-test"
+    let name = "CableToMac-test"
     guard try await !s.list(storage: storage, parent: 0).contains(where: { $0.name == name }) else {
         print("There is already a \(name) folder on the phone: not touching it"); return
     }
@@ -83,7 +83,7 @@ do {
     // `phonedisk SECONDS`: the real phone as a disk.
     if let i = CommandLine.arguments.firstIndex(of: "phonedisk") {
         setvbuf(stdout, nil, _IOLBF, 0)
-        let disk = PhoneDisk(session: s, storages: storages, name: "Prueba ConnectAndroidMac")
+        let disk = PhoneDisk(session: s, storages: storages, name: "Prueba CableToMac")
         print("MOUNTED", try await disk.mount())
         try await Task.sleep(for: .seconds(Int(CommandLine.arguments[i + 1])!))
         disk.unmount()

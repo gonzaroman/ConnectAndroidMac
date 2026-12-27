@@ -3,7 +3,7 @@
 import pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 used = set()
-for f in (root / "Sources/ConnectAndroidMac").glob("*.swift"):
+for f in (root / "Sources/CableToMac").glob("*.swift"):
     used |= set(re.findall(r'\bL\("((?:[^"\\]|\\.)*)"', f.read_text()))
 bad = False
 for f in sorted((root / "Resources").glob("*.lproj/Localizable.strings")):

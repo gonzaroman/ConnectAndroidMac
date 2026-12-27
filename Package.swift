@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "ConnectAndroidMac",
+    name: "CableToMac",
     platforms: [.macOS(.v14)],
     targets: [
         .target(name: "MTPKit", linkerSettings: [.linkedFramework("IOUSBHost"), .linkedFramework("IOKit")]),
@@ -10,9 +10,9 @@ let package = Package(
         .target(name: "PhoneDisk", dependencies: ["MTPKit", "FinderSidebar"], linkerSettings: [.linkedFramework("Network")]),
         .executableTarget(name: "mtp-probe", dependencies: ["MTPKit", "PhoneDisk"]),
         // Info.plist, icon and translations are added by scripts/build-app.sh.
-        .executableTarget(name: "ConnectAndroidMac", dependencies: ["MTPKit", "PhoneDisk"]),
+        .executableTarget(name: "CableToMac", dependencies: ["MTPKit", "PhoneDisk"]),
         .testTarget(name: "MTPKitTests", dependencies: ["MTPKit"]),
         .testTarget(name: "PhoneDiskTests", dependencies: ["PhoneDisk"]),
-        .testTarget(name: "ConnectAndroidMacTests", dependencies: ["ConnectAndroidMac"]),
+        .testTarget(name: "CableToMacTests", dependencies: ["CableToMac"]),
     ]
 )

@@ -99,7 +99,7 @@ final class ServerTests: XCTestCase {
     /// The real thing: macOS mounts it and ordinary programs use it.
     func testMount() async throws {
         let s = try MTPSession(transport: SimulatedPhone())
-        let disk = PhoneDisk(session: s, storages: try await s.storages(), name: "ConnectAndroidMac test \(UInt16.random(in: 0...999))")
+        let disk = PhoneDisk(session: s, storages: try await s.storages(), name: "CableToMac test \(UInt16.random(in: 0...999))")
         let path = try await disk.mount()
         defer { disk.unmount() }
         XCTAssertTrue(disk.isMounted)

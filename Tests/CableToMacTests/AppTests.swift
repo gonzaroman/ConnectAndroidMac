@@ -1,6 +1,6 @@
 import XCTest
 import MTPKit
-@testable import ConnectAndroidMac
+@testable import CableToMac
 
 final class AppTests: XCTestCase {
     func testNames() {

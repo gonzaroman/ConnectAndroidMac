@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
-	<key>CFBundleDisplayName</key><string>ConnectAndroidMac</string>
-	<key>CFBundleExecutable</key><string>ConnectAndroidMac</string>
+	<key>CFBundleDisplayName</key><string>CableToMac</string>
+	<key>CFBundleExecutable</key><string>CableToMac</string>
 	<key>CFBundleIconFile</key><string>AppIcon</string>
-	<key>CFBundleIdentifier</key><string>com.gonzalo.connectandroidmac</string>
+	<key>CFBundleIdentifier</key><string>com.gonzalo.cabletomac</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 	<key>CFBundleLocalizations</key><array><string>en</string><string>es</string></array>
-	<key>CFBundleName</key><string>ConnectAndroidMac</string>
+	<key>CFBundleName</key><string>CableToMac</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>1.0.0</string>
 	<key>CFBundleVersion</key><string>1</string>

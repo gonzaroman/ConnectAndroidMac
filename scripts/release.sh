@@ -3,7 +3,7 @@
 # With SIGN_IDENTITY and NOTARY_PROFILE (xcrun notarytool store-credentials) it is also notarized. It publishes nothing.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-NAME=ConnectAndroidMac
+NAME=CableToMac
 APP="build/$NAME.app"
 scripts/build-app.sh --universal
 VERSION=$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")

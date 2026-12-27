@@ -7,7 +7,7 @@ NSColor.white.setFill()
 func text(_ s: String, _ size: CGFloat, _ weight: NSFont.Weight, _ y: CGFloat, _ height: CGFloat) {
     (s as NSString).draw(in: NSRect(x: 60, y: y, width: 500, height: height), withAttributes: [.font: NSFont.systemFont(ofSize: size, weight: weight), .foregroundColor: NSColor.white])
 }
-text("ConnectAndroidMac", 28, .semibold, 490, 40)
+text("CableToMac", 28, .semibold, 490, 40)
 text("Connect Android\nto your Mac", 58, .bold, 310, 150)
 text("Photos, files and a disk in Finder.\nJust a USB cable.", 26, .medium, 200, 76)
 text("Free and open source · macOS 14+", 22, .regular, 120, 32)

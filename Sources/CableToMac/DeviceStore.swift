@@ -291,7 +291,7 @@ final class DeviceStore {
 
 enum Notifier {
     /// Notifications need a real app bundle.
-    private static var available: Bool { Bundle.main.bundleIdentifier == "com.gonzalo.connectandroidmac" && Demo.requested == nil }
+    private static var available: Bool { Bundle.main.bundleIdentifier == "com.gonzalo.cabletomac" && Demo.requested == nil }
 
     static func post(_ title: String, _ body: String) {
         guard available, Settings.notify else { return }

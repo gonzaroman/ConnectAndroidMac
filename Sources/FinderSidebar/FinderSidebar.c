@@ -5,7 +5,7 @@
 #include <CoreServices/CoreServices.h>
 
 /// Marks our entries: once the phone is gone, their path can't be found out any more.
-#define MARK CFSTR("com.gonzalo.connectandroidmac.phone")
+#define MARK CFSTR("com.gonzalo.cabletomac.phone")
 
 static bool isMarked(LSSharedFileListItemRef item) {
     CFTypeRef mark = LSSharedFileListItemCopyProperty(item, MARK);
