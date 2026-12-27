@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/icon.png" width="128" alt="CableToMac icon"></p>
 <h1 align="center">CableToMac: connect Android to Mac</h1>
 <p align="center">Plug your Android phone into your Mac with a USB cable and there it is:<br>transfer photos, manage files, and use it as a disk in Finder.<br><b>Free, open source, and nothing to install on the phone.</b></p>
-<p align="center"><a href="https://github.com/gonzaroman/ConnectAndroidMac/releases/latest"><b>Download for Mac</b></a> · macOS 14 or later · Apple silicon &amp; Intel · <a href="README.es.md">Español</a></p>
+<p align="center"><a href="https://github.com/gonzaroman/ConnectAndroidMac/releases/latest"><b>Download for Mac</b></a> · <a href="https://gonzaroman.github.io/ConnectAndroidMac/">Website</a> · macOS 14 or later · Apple silicon &amp; Intel · <a href="README.es.md">Español</a></p>
 
 ![Android phone connected to a Mac: battery, storage and latest photos](docs/screenshots/connect-android-to-mac.png)
 
