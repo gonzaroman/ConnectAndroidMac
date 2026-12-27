@@ -124,6 +124,7 @@ def page(t):
 <link rel="canonical" href="{url}">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<meta name="google-site-verification" content="EPVV0cG1KQ3rdEsSHiOQ6k_yOZffcEI9FlU0cRyhNdQ">
 <meta name="theme-color" content="#eaf3ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101d36" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
