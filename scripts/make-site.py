@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Writes the website (GitHub Pages serves docs/): docs/index.html and docs/sitemap.xml."""
+"""Writes the website (GitHub Pages serves docs/): the home page, the guides (their text is in guides.py) and sitemap.xml."""
 import html, json, pathlib, re
+from guides import GUIDES
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://gonzaroman.github.io/ConnectAndroidMac/"
@@ -37,7 +38,7 @@ T = dict(
         ("Does it work with Samsung, Pixel or Xiaomi?", "It should work with any Android phone that offers “File transfer”. So far it is tested with a Xiaomi 14T and a Xiaomi Mi 10 Lite 5G. If you try another one, tell us on GitHub how it goes."),
         ("Do I need USB debugging, or an app on the phone?", "No. Nothing to install or change on the phone. Just the cable."),
         ("How fast is it?", "About 39 MB/s from phone to Mac and 24 MB/s from Mac to phone, copying a 4.4 GB file with a Xiaomi Mi 10 Lite 5G. It depends on the phone and the cable."),
-        ("Is it really free? What about my data?", "It is free, with no ads or accounts, and the code is public under the MIT license. Your files go through the cable and nowhere else. The app only goes online to ask GitHub whether there is a new version."),
+        ("Is it really free? What about my data?", "It is free, with no ads or accounts, and the code is public under the MIT license. Your files go through the cable and nowhere else. The app only goes online to look for new versions on GitHub and download them if you say so."),
     ],
     foot="CableToMac is an independent project, not affiliated with Google or Apple. Android is a trademark of Google LLC. Mac is a trademark of Apple Inc.",
     issues="Report a problem", license="MIT license")
@@ -82,9 +83,21 @@ ol li{counter-increment:s;border-top:4px solid var(--blue);padding-top:18px}ol h
 .cmd{display:flex;align-items:stretch;background:#0d1b34;border-radius:12px;overflow:hidden}.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:16px;color:#dbe8ff;font:14px/1.6 ui-monospace,"SF Mono",Menlo,monospace}
 .cmd button{border:0;background:#1268e8;color:#fff;font:650 15px/1 inherit;font-family:inherit;padding:0 18px;cursor:pointer}.cmd button:hover{background:#0b52c0}
 .faq{border-top:1px solid var(--line)}.faq dl{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,5vw,72px);margin:40px 0 0}.faq dt{font-weight:700;font-size:1.15rem;line-height:1.3}.faq dd{margin:10px 0 0;color:var(--soft)}
+.gs ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.gs li a{font-weight:700;font-size:1.2rem;line-height:1.3}.gs li p{color:var(--soft);margin-top:8px}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px;color:var(--soft)}footer p:first-child{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:14px}
-@media(max-width:760px){.row,.row.r,.inst,.faq dl,ol{grid-template-columns:1fr}.row.r>div:first-child{order:0}
+@media(max-width:760px){.row,.row.r,.inst,.faq dl,.gs ul,ol{grid-template-columns:1fr}.row.r>div:first-child{order:0}
 .scene{grid-template-columns:74px 26px 1fr}.phone{border-width:4px;border-radius:14px;margin-bottom:44px}.phone:before{width:6px;height:6px;margin-left:-3px;top:5px}.wire svg{left:-37px;width:calc(100% + 38px);height:46px}.wire path{stroke-width:4}.shot{border-radius:8px 8px 0 0}.crop{overflow:hidden;margin-right:-24px}.crop .shot{width:560px;max-width:none}nav{gap:16px}ol{gap:28px}}
+"""
+
+GUIDE_CSS = """
+.top{border-bottom:1px solid var(--line)}article,.end{width:min(720px,100% - 48px);margin-inline:auto}article{padding:clamp(32px,6vw,72px) 0}
+article h1{font-size:clamp(2.1rem,5.4vw,3.3rem);line-height:1.06}article .lead{margin:22px 0 0}
+article h2{font-size:clamp(1.4rem,2.6vw,1.75rem);margin-top:52px}article p,article ul,article ol{margin-top:16px}
+article ol,article ul{display:block;list-style:decimal;padding-left:1.4em}article ul{list-style:disc}article ol li{counter-increment:none;border:0;padding:0}article li{margin-top:8px}article li::marker{color:var(--blue);font-weight:700}
+article code{font:.88em ui-monospace,"SF Mono",Menlo,monospace;background:var(--wash);padding:2px 6px;border-radius:6px}
+article img{margin-top:28px;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(11,63,174,.14)}
+.get{background:var(--wash);border-radius:16px;padding:clamp(24px,4vw,36px)}.get h2{font-size:1.5rem}.get p{color:var(--soft);margin:10px 0 20px}.get .fine{margin:14px 0 0}
+.more{padding:44px 0 72px}.more h2{font-size:1.3rem}.more ul{padding-left:1.2em}.more li{margin-top:8px}
 """
 
 def ld(t):
@@ -98,6 +111,36 @@ def ld(t):
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}]}
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+def head(title, desc, url, kind, data, css):
+    e = html.escape
+    return f'''<!doctype html>
+<!-- Written by scripts/make-site.py: change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="google-site-verification" content="EPVV0cG1KQ3rdEsSHiOQ6k_yOZffcEI9FlU0cRyhNdQ">
+<meta name="theme-color" content="#eaf3ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101d36" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="{kind}">
+<meta property="og:site_name" content="CableToMac">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{data}</script>
+<style>{css}</style>
+</head>
+'''
 
 def page(t):
     e, url = html.escape, SITE
@@ -113,33 +156,7 @@ def page(t):
     # Text on the left, right, left, right.
     rows = [r.replace('class="row r"', 'class="row"') if n % 2 == 0 else r.replace('class="row"', 'class="row r"') for n, r in enumerate(rows)]
     nl = "\n"
-    return f'''<!doctype html>
-<!-- Written by scripts/make-site.py: change it there. -->
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(t["title"])}</title>
-<meta name="description" content="{e(t["desc"])}">
-<link rel="canonical" href="{url}">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<meta name="google-site-verification" content="EPVV0cG1KQ3rdEsSHiOQ6k_yOZffcEI9FlU0cRyhNdQ">
-<meta name="theme-color" content="#eaf3ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101d36" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CableToMac">
-<meta property="og:title" content="{e(t["title"])}">
-<meta property="og:description" content="{e(t["desc"])}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{ld(t)}</script>
-<style>{CSS}</style>
-</head>
-<body>
+    return head(t["title"], t["desc"], url, "website", ld(t), CSS) + f'''<body>
 <div class="top"><div class="w">
 <nav><a class="n" href="./"><img src="icon.png" width="34" height="34" alt="">CableToMac</a><a href="{REPO}">GitHub</a><a href="#install">Install</a></nav>
 <header class="hero"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p>
@@ -154,7 +171,8 @@ def page(t):
 {nl.join(rows)}
 </div></section>
 <section class="blue"><div class="w"><h2>{e(t["how"])}</h2><ol>{"".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["steps"])}</ol></div></section>
-<section id="install"><div class="w"><h2>{t["install"]}</h2><div class="inst">
+<section class="gs"><div class="w"><h2>Guides</h2><ul>{"".join(f'<li><a href="{g["slug"]}.html">{e(g["link"])}</a><p>{e(g["about"])}</p></li>' for g in GUIDES)}</ul></div></section>
+<section id="install" class="blue"><div class="w"><h2>{t["install"]}</h2><div class="inst">
 <div><h3>{t["line"]}</h3><p>{e(t["line_p"])}</p><div class="cmd"><code tabindex="0">{LINE}</code><button type="button" data-done="{t["copied"]}">{t["copy"]}</button></div></div>
 <div><h3>{t["hand"]}</h3><p>{t["hand_p"]}</p><a class="b f" href="{DMG}">{e(t["download"])}</a></div></div></div></section>
 <section class="faq"><div class="w"><h2>{t["faq_h"]}</h2><dl>{"".join(f"<div><dt>{e(q)}</dt><dd>{e(a)}</dd></div>" for q, a in t["faq"])}</dl></div></section>
@@ -171,6 +189,33 @@ document.querySelector(".cmd button").onclick = async e => {{
 </html>
 '''
 
+def guide(g):
+    e, url = html.escape, f"{SITE}{g['slug']}.html"
+    data = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "TechArticle", "headline": g["h1"], "description": g["desc"], "url": url, "mainEntityOfPage": url, "inLanguage": "en",
+         "datePublished": g["date"], "dateModified": g.get("changed", g["date"]), "image": SITE + "social-preview.png",
+         "author": {"@type": "Organization", "name": "CableToMac", "url": SITE}, "publisher": {"@type": "Organization", "name": "CableToMac", "url": SITE}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "CableToMac", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": g["link"], "item": url}]}]}, ensure_ascii=False).replace("</", "<\\/")
+    body = re.sub(r"\{shot:([^|]+)\|([^}]+)\}", lambda m: f'<img src="img/{m[1]}.webp" width="1600" height="1077" alt="{e(m[2])}" loading="lazy">', g["body"].strip())
+    others = "".join(f'<li><a href="{o["slug"]}.html">{e(o["link"])}</a></li>' for o in GUIDES if o is not g)
+    return head(g["title"], g["desc"], url, "article", data, CSS + GUIDE_CSS) + f'''<body>
+<div class="top"><div class="w"><nav><a class="n" href="./"><img src="icon.png" width="34" height="34" alt="">CableToMac</a><a href="{REPO}">GitHub</a><a href="./#install">Install</a></nav></div></div>
+<main><article><h1>{e(g["h1"])}</h1>
+{body}
+</article>
+<div class="end"><aside class="get"><h2>Connect your Android phone to your Mac</h2><p>CableToMac shows your photos and files as soon as you plug in the phone.</p>
+<div class="acts"><a class="b f" href="{DMG}">{T["download"]}</a><a class="b o" href="./">See how it works</a></div><p class="fine">{e(T["fine"])}</p></aside>
+<div class="more"><h2>More guides</h2><ul>{others}</ul></div></div></main>
+<footer><div class="w"><p><a href="{REPO}">GitHub</a><a href="{REPO}/issues">{T["issues"]}</a><a href="{REPO}/blob/main/LICENSE">{T["license"]}</a></p><p>{e(T["foot"])}</p></div></footer>
+</body>
+</html>
+'''
+
 docs = ROOT / "docs"
 (docs / "index.html").write_text(page(T))
-(docs / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE}</loc></url></urlset>\n')
+for g in GUIDES:
+    (docs / f"{g['slug']}.html").write_text(guide(g))
+urls = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in [""] + [g["slug"] + ".html" for g in GUIDES])
+(docs / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
