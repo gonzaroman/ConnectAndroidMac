@@ -63,6 +63,12 @@ About 39 MB/s from phone to Mac and 24 MB/s from Mac to phone, copying a 4.4 GB 
 
 No. Android has no trash over USB, so deleting is permanent. The app always asks first.
 
+## Guides
+
+- [Android not showing up on Mac](https://gonzaroman.github.io/ConnectAndroidMac/android-not-showing-up-on-mac.html)
+- [How to transfer photos from Android to Mac](https://gonzaroman.github.io/ConnectAndroidMac/transfer-photos-from-android-to-mac.html)
+- [Android only charging when connected to Mac](https://gonzaroman.github.io/ConnectAndroidMac/android-only-charging-when-connected-to-mac.html)
+
 ## Privacy
 
 Everything goes through the cable. No accounts, ads or statistics. It only goes online to ask GitHub whether there is a new version, which you can install with one click, and you can turn that off.
