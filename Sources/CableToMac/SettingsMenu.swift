@@ -27,6 +27,7 @@ struct SettingsMenu: View {
             Divider()
             Toggle(L("Look for updates automatically"), isOn: $checkForUpdates)
             Button(L("Check for updates…")) { updater.checkNow() }
+            Text(L("Installed version: %@", AppInfo.version))
         } label: { Image(systemName: "gearshape") }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
