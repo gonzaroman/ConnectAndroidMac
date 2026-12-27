@@ -28,6 +28,8 @@ struct SettingsMenu: View {
             Toggle(L("Look for updates automatically"), isOn: $checkForUpdates)
             Button(L("Check for updates…")) { updater.checkNow() }
             Text(L("Installed version: %@", AppInfo.version))
+            Divider()
+            Link(destination: AppInfo.page) { Label(L("Star or share on GitHub"), systemImage: "star") }
         } label: { Image(systemName: "gearshape") }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)

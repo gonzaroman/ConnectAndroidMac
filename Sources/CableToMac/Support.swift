@@ -5,6 +5,7 @@ import MTPKit
 enum AppInfo {
     static let name = "CableToMac"
     static let repository = "gonzaroman/ConnectAndroidMac"
+    static let page = URL(string: "https://github.com/\(repository)")!
     static let bundleID = Bundle.main.bundleIdentifier ?? "com.gonzalo.cabletomac"
     static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
 }

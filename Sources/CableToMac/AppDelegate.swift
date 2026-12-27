@@ -61,6 +61,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         popover.contentViewController?.view.window?.makeKey()
     }
 
+    @objc func openRepository() { NSWorkspace.shared.open(AppInfo.page) }
+
     func popoverDidClose(_ notification: Notification) { popover.contentViewController = nil }
 
     func showWindow(activate: Bool) {
@@ -137,7 +139,8 @@ enum MainMenu {
         }
         add(AppInfo.name, [
             (L("About %@", AppInfo.name), #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""),
-            (L("Check for updates…"), #selector(Updater.checkNow), ""), nil,
+            (L("Check for updates…"), #selector(Updater.checkNow), ""),
+            (L("Star or share on GitHub"), #selector(AppDelegate.openRepository), ""), nil,
             (L("Hide %@", AppInfo.name), #selector(NSApplication.hide(_:)), "h"), nil,
             (L("Quit %@", AppInfo.name), #selector(NSApplication.terminate(_:)), "q"),
         ])
