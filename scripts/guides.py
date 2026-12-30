@@ -33,16 +33,18 @@ dict(
 <p>Try the phone and the same cable on another computer. If it doesn't appear there either, the problem is likely the cable or the phone's port, where pocket lint is a common culprit. If it only fails with CableToMac, <a href="https://github.com/gonzaroman/ConnectAndroidMac/issues">tell us which phone you have</a> and we'll look into it.</p>
 """),
 dict(
-    slug="transfer-photos-from-android-to-mac", date="2026-12-27",
-    title="How to Transfer Photos from Android to Mac by USB",
+    slug="transfer-photos-from-android-to-mac", date="2026-12-27", changed="2026-12-30",
+    title="How to Transfer Photos from Android to Mac with USB",
     desc="Transfer photos and videos from Android to Mac with a USB cable: import only the new ones, choose a few, or add them to the Photos app. Step by step.",
-    h1="How to transfer photos from Android to Mac",
-    link="How to transfer photos from Android to Mac", about="All of them, only the new ones, or just a few.",
+    h1="How to transfer photos from Android to Mac with a USB cable",
+    link="How to transfer photos from Android to Mac with USB", about="All of them, only the new ones, or just a few.",
     body="""
-<p class="lead">With a USB cable you can copy your photos and videos at their original quality, without uploading them anywhere. You need the cable, a free app on the Mac, and nothing extra on the phone.</p>
+<p class="lead">Connect the phone to the Mac with a USB cable, choose “File transfer” on the phone, and click <b>Import new</b> in CableToMac, a free app for the Mac. Your photos and videos are copied at their original quality, without uploading them anywhere or installing anything on the phone.</p>
 <h2>Before you start</h2>
 <ul><li>A Mac with macOS 14 or later.</li><li>A USB cable that carries data. Some only charge.</li><li><a href="./#install">CableToMac</a>, our free and open source app. Finder can't read an Android phone by itself. The first time you open it, macOS may ask you to allow it; the <a href="./#install">install steps</a> explain how.</li></ul>
-<h2>Import all your new photos</h2>
+<h2>Which USB cable do you need?</h2>
+<p>One that fits both ends and carries data. Most recent Android phones and Macs have USB-C, so a USB-C to USB-C cable is enough. If your cable ends in the older, rectangular USB-A plug and your Mac only has USB-C, you need an adapter. The cable that came with the phone is a good first choice. If the phone charges but the Mac never sees it, <a href="android-not-showing-up-on-mac.html">try another cable</a> before anything else.</p>
+<h2>Import all your new photos over USB</h2>
 <ol><li>Open CableToMac and plug the phone into the Mac.</li><li>Unlock the phone, swipe down, tap the USB notification and choose <b>File transfer</b>.</li><li>Wait for your phone to appear, and click <b>Import new</b>.</li></ol>
 {shot:connect-android-to-mac|The Import new button in CableToMac, with an Android phone connected to a Mac}
 <p>The first time, it copies everything in the phone's camera folder. After that, it remembers what it has copied and brings only what's new, so you don't end up with duplicates.</p>
