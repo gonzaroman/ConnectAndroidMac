@@ -94,8 +94,10 @@ GUIDE_CSS = """
 article h1{font-size:clamp(2.1rem,5.4vw,3.3rem);line-height:1.06}article .lead{margin:22px 0 0}
 article h2{font-size:clamp(1.4rem,2.6vw,1.75rem);margin-top:52px}article p,article ul,article ol{margin-top:16px}
 article ol,article ul{display:block;list-style:decimal;padding-left:1.4em}article ul{list-style:disc}article ol li{counter-increment:none;border:0;padding:0}article li{margin-top:8px}article li::marker{color:var(--blue);font-weight:700}
-article code{font:.88em ui-monospace,"SF Mono",Menlo,monospace;background:var(--wash);padding:2px 6px;border-radius:6px}
+article code{font:.88em ui-monospace,"SF Mono",Menlo,monospace;background:var(--wash);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+article h3{font-size:1.2rem;margin-top:34px}
 article img{margin-top:28px;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(11,63,174,.14)}
+.quick{display:flex;align-items:center;gap:16px;margin-top:28px;padding:16px 18px;border-radius:14px;background:var(--wash)}article .quick p{margin:0;flex:1;font-size:16px;line-height:1.45}article .quick img{margin:0;box-shadow:none;border-radius:10px;flex:none}.quick .b{padding:10px 18px;font-size:16px}@media(max-width:560px){.quick{flex-wrap:wrap}.quick .b{width:100%;text-align:center}}
 .get{background:var(--wash);border-radius:16px;padding:clamp(24px,4vw,36px)}.get h2{font-size:1.5rem}.get p{color:var(--soft);margin:10px 0 20px}.get .fine{margin:14px 0 0}
 .more{padding:44px 0 72px}.more h2{font-size:1.3rem}.more ul{padding-left:1.2em}.more li{margin-top:8px}
 """
@@ -199,6 +201,9 @@ def guide(g):
             {"@type": "ListItem", "position": 1, "name": "CableToMac", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": g["link"], "item": url}]}]}, ensure_ascii=False).replace("</", "<\\/")
     body = re.sub(r"\{shot:([^|]+)\|([^}]+)\}", lambda m: f'<img src="img/{m[1]}.webp" width="1600" height="1077" alt="{e(m[2])}" loading="lazy">', g["body"].strip())
+    # The box under the introduction: what the app does, and where to get it.
+    box = f'<div class="quick"><img src="icon.png" width="48" height="48" alt=""><p><b>CableToMac</b> shows your Android phone\'s photos and files on your Mac, with just the cable. Free and open source.</p><a class="b f" href="{DMG}">{T["download"]}</a></div>'
+    body = body.replace("</p>", "</p>\n" + box, 1)
     others = "".join(f'<li><a href="{o["slug"]}.html">{e(o["link"])}</a></li>' for o in GUIDES if o is not g)
     return head(g["title"], g["desc"], url, "article", data, CSS + GUIDE_CSS) + f'''<body>
 <div class="top"><div class="w"><nav><a class="n" href="./"><img src="icon.png" width="34" height="34" alt="">CableToMac</a><a href="{REPO}">GitHub</a><a href="./#install">Install</a></nav></div></div>

@@ -89,4 +89,90 @@ dict(
 <p>That's expected as well: Finder can't read Android phones, so the Mac needs an app. <a href="./">CableToMac</a> is ours, free and open source. It notices when a phone is only charging, shows you what to tap, and opens your photos and files as soon as you do.</p>
 <p>If you already have it and the phone doesn't appear, go through <a href="android-not-showing-up-on-mac.html">the six fixes for an Android phone that doesn't show up on a Mac</a>.</p>
 """),
+dict(
+    slug="transfer-files-from-mac-to-android", date="2027-01-01",
+    title="How to Transfer Files from Mac to Android with USB",
+    desc="Copy music, movies, documents and folders from your Mac to an Android phone with a USB cable. Where to put each file so the phone finds it.",
+    h1="How to transfer files from Mac to Android with a USB cable",
+    link="How to transfer files from Mac to Android", about="Music, movies and documents, and where to put them.",
+    body="""
+<p class="lead">Connect the phone with a USB cable, choose “File transfer” on it, and drag the files from Finder to CableToMac, a free app for the Mac. Files over 4 GB work too, and nothing is uploaded to the internet.</p>
+<h2>Connect the phone</h2>
+<ol><li>Install <a href="./#install">CableToMac</a>. Finder can't open an Android phone by itself.</li><li>Plug the phone into the Mac with a cable that carries data, and unlock it.</li><li>Swipe down on the phone, tap the USB notification and choose <b>File transfer</b>.</li></ol>
+<h2>Copy your files</h2>
+<ol><li>In CableToMac, open <b>Files</b> in the sidebar.</li><li>Go into the folder where you want them. To make a new one, click <b>New folder</b>.</li><li>Drag the files or folders from Finder onto the window.</li></ol>
+{shot:android-file-manager-for-mac|The folders of an Android phone in CableToMac, ready to receive files from a Mac}
+<p>Wait until it finishes before you unplug the cable. If you disconnect halfway, that file will be incomplete.</p>
+<h2>Where to put each thing</h2>
+<p>Phone apps look in certain folders. If you use these, your files will show up by themselves:</p>
+<ul><li><b>Music:</b> <code>Music</code>, with one folder per album if you like.</li><li><b>Movies and series:</b> <code>Movies</code>.</li><li><b>Photos:</b> <code>Pictures</code>. They appear in the gallery as another album.</li><li><b>PDFs and documents:</b> <code>Documents</code> or <code>Download</code>.</li><li><b>Ringtones:</b> <code>Ringtones</code>. Then choose yours in the phone's sound settings.</li></ul>
+<h2>Or do it from Finder</h2>
+<p>While the phone is connected, it also appears in Finder under <b>Locations</b>, like a USB drive. You can copy and paste, or save a document directly to the phone from any app.</p>
+<h2>I copied it, but I can't find it on the phone</h2>
+<ul><li><b>Open the phone's file manager</b>, usually called Files or My Files, and go to the folder where you put it.</li><li><b>Give the gallery or the music app a minute.</b> Android has to index the new files. Closing the app and opening it again helps, and so does restarting the phone.</li><li><b>Check the format.</b> If a movie doesn't open, try another video app before you copy it again.</li></ul>
+<h2>“Android doesn't allow changes here”</h2>
+<p>Android protects some places, such as the folders where apps keep their own files. Use the folders above and open the file from the app.</p>
+<h2>How long does it take?</h2>
+<p>In our test with a Xiaomi Mi 10 Lite 5G, a 4.4 GB file was copied from the Mac to the phone at 24 MB/s, about three minutes. It depends on the phone and the cable.</p>
+<h2>Going the other way?</h2>
+<p>See <a href="transfer-photos-from-android-to-mac.html">how to transfer photos from Android to Mac</a>. And if the phone doesn't appear, <a href="android-not-showing-up-on-mac.html">start here</a>.</p>
+"""),
+dict(
+    slug="transfer-whatsapp-photos-from-android-to-mac", date="2027-01-01",
+    title="Transfer WhatsApp Photos from Android to Mac by USB",
+    desc="Copy all your WhatsApp photos, videos and documents from an Android phone to your Mac with a USB cable. Where the folder is and what to do if it's empty.",
+    h1="How to transfer WhatsApp photos from Android to Mac",
+    link="How to transfer WhatsApp photos to a Mac", about="Where the folder is, and how to copy it whole.",
+    body="""
+<p class="lead">WhatsApp keeps its photos in its own folder, not with the ones from your camera. That's why they're often missing when you copy your photos to a computer. With a USB cable you can copy all of them at once.</p>
+<h2>Pick the ones you want</h2>
+<ol><li>Install <a href="./#install">CableToMac</a>, our free app, and connect the phone with the cable.</li><li>On the phone, tap the USB notification and choose <b>File transfer</b>.</li><li>In CableToMac, open <b>Photos</b>. Use the album menu to see only the ones from WhatsApp.</li><li>Select them and drag them to a folder on your Mac.</li></ol>
+{shot:transfer-photos-from-android-to-mac|The photo gallery of an Android phone on a Mac, where you can filter by album}
+<p>The <b>Import new</b> button only brings the photos from the camera, so it doesn't fill your Mac with memes.</p>
+<h2>Copy the whole folder</h2>
+<p>To save everything, open <b>Files</b> in CableToMac and go to:</p>
+<p><code>Android/media/com.whatsapp/WhatsApp/Media</code></p>
+<p>Inside there's a folder for each type:</p>
+<ul><li><b>WhatsApp Images:</b> photos.</li><li><b>WhatsApp Video:</b> videos.</li><li><b>WhatsApp Documents:</b> PDFs and other files.</li><li><b>WhatsApp Voice Notes:</b> voice messages.</li></ul>
+<p>Drag the ones you want to your Mac. The pictures you sent are in a folder called <code>Sent</code>, inside each of them.</p>
+<p>On older phones, the folder may be <code>WhatsApp/Media</code>, directly in the internal storage.</p>
+<h2>A photo isn't there</h2>
+<ul><li><b>It was never downloaded.</b> If it looks blurry in the chat with an arrow on top, open it on the phone first.</li><li><b>It was deleted from the phone</b>, perhaps by a cleaning app.</li><li><b>It was sent to be viewed once.</b> Those aren't saved.</li></ul>
+<h2>Does this copy my chats?</h2>
+<p>No, only the files. The messages are in an encrypted backup that you can only open with WhatsApp. To keep one conversation, open it on the phone and use the menu option to export the chat.</p>
+<h2>Free up space on the phone</h2>
+<p>WhatsApp videos can take up many gigabytes. Once they're on your Mac, open a few to check them, and then delete them from the phone. Deleted files don't go to any trash, and they'll stop opening in the chat too.</p>
+<p>It's also worth looking at <b>Settings → Storage and data</b> in WhatsApp, where you can choose what it downloads by itself.</p>
+<h2>And the photos from the camera?</h2>
+<p>See <a href="transfer-photos-from-android-to-mac.html">how to transfer photos from Android to Mac with USB</a>.</p>
+"""),
+dict(
+    slug="back-up-android-phone-to-mac", date="2027-01-01",
+    title="How to Back Up an Android Phone to a Mac with USB",
+    desc="Make a copy of your Android phone's photos, videos and files on your Mac with a cable. What it includes, what it doesn't and how to save the rest.",
+    h1="How to back up an Android phone to a Mac",
+    link="How to back up an Android phone to a Mac", about="What you can copy by cable, and how to save the rest.",
+    body="""
+<p class="lead">With a USB cable you can copy your photos, videos, music and documents to your Mac. Apps, messages and settings are different: Android doesn't let a computer copy them, and they need Google's backup. For a complete copy, do both.</p>
+<h2>Part 1: your files, to the Mac</h2>
+<h3>The photos and videos</h3>
+<ol><li>Install <a href="./#install">CableToMac</a>, which is free, and connect the phone.</li><li>On the phone, choose <b>File transfer</b> in the USB notification.</li><li>Click <b>Import new</b>.</li></ol>
+<p>It copies everything from the camera, sorted by month. The next time, it only brings what's new.</p>
+{shot:connect-android-to-mac|An Android phone connected to a Mac, with the button to import new photos}
+<h3>The rest of the files</h3>
+<p>Open <b>Files</b> and drag these folders to one on your Mac, with the date in its name:</p>
+<ul><li><code>Documents</code> and <code>Download</code></li><li><code>Pictures</code>, where screenshots and edited images often are</li><li><code>Music</code>, <code>Movies</code> and <code>Recordings</code>, if you have them</li><li><a href="transfer-whatsapp-photos-from-android-to-mac.html">The WhatsApp folder</a></li></ul>
+<h2>Part 2: apps, messages and settings</h2>
+<p>These go to your Google account, not to the Mac. Open the phone's Settings, search for <b>Backup</b> and check that it's on and when it was last made. The name and the place change with the brand. Samsung, Xiaomi and others also have a backup of their own.</p>
+<p>There are three things to check one by one, because they're easy to lose:</p>
+<ul><li><b>WhatsApp:</b> it has its own backup, in <b>Settings → Chats → Chat backup</b>.</li><li><b>The codes app</b> that you use to sign in to other sites. Check that it syncs, or export them.</li><li><b>Contacts:</b> make sure they're saved in your Google account and not only on the phone.</li></ul>
+<h2>Check the copy</h2>
+<p>A backup you haven't opened may not be one. Open a few photos from different months and a long video, and compare the number of files. Do it <b>before</b> you reset or sell the phone.</p>
+<h2>Keep a second copy</h2>
+<p>If your photos are only on the Mac, you still have a single copy once you delete them from the phone. Use Time Machine, or copy the folder to an external drive. In CableToMac you can also choose an external drive as the folder for photos.</p>
+<h2>How often?</h2>
+<p>Once a month is enough for most people. Do it also before a big trip, a system update or a visit to the repair shop.</p>
+<h2>Putting it all on a new phone</h2>
+<p>Sign in with the same Google account when you set up the new phone, and restore the backup. Then copy your files back with <a href="transfer-files-from-mac-to-android.html">the cable, from the Mac to Android</a>.</p>
+"""),
 ]

@@ -71,8 +71,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px;color
 article h1{font-size:clamp(2.1rem,5.4vw,3.3rem);line-height:1.06}article .lead{margin:22px 0 0}
 article h2{font-size:clamp(1.4rem,2.6vw,1.75rem);margin-top:52px}article p,article ul,article ol{margin-top:16px}
 article ol,article ul{display:block;list-style:decimal;padding-left:1.4em}article ul{list-style:disc}article ol li{counter-increment:none;border:0;padding:0}article li{margin-top:8px}article li::marker{color:var(--blue);font-weight:700}
-article code{font:.88em ui-monospace,"SF Mono",Menlo,monospace;background:var(--wash);padding:2px 6px;border-radius:6px}
+article code{font:.88em ui-monospace,"SF Mono",Menlo,monospace;background:var(--wash);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+article h3{font-size:1.2rem;margin-top:34px}
 article img{margin-top:28px;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(11,63,174,.14)}
+.quick{display:flex;align-items:center;gap:16px;margin-top:28px;padding:16px 18px;border-radius:14px;background:var(--wash)}article .quick p{margin:0;flex:1;font-size:16px;line-height:1.45}article .quick img{margin:0;box-shadow:none;border-radius:10px;flex:none}.quick .b{padding:10px 18px;font-size:16px}@media(max-width:560px){.quick{flex-wrap:wrap}.quick .b{width:100%;text-align:center}}
 .get{background:var(--wash);border-radius:16px;padding:clamp(24px,4vw,36px)}.get h2{font-size:1.5rem}.get p{color:var(--soft);margin:10px 0 20px}.get .fine{margin:14px 0 0}
 .more{padding:44px 0 72px}.more h2{font-size:1.3rem}.more ul{padding-left:1.2em}.more li{margin-top:8px}
 </style>
@@ -81,6 +83,7 @@ article img{margin-top:28px;border-radius:12px;box-shadow:0 0 0 1px var(--line),
 <div class="top"><div class="w"><nav><a class="n" href="./"><img src="icon.png" width="34" height="34" alt="">CableToMac</a><a href="https://github.com/gonzaroman/ConnectAndroidMac">GitHub</a><a href="./#install">Install</a></nav></div></div>
 <main><article><h1>Android not showing up on your Mac? How to fix it</h1>
 <p class="lead">Usually nothing is broken. Finder can't open an Android phone by itself: the phone has to be set to “File transfer”, and the Mac needs an app that can read it. If you have both and still see nothing, it's often the cable.</p>
+<div class="quick"><img src="icon.png" width="48" height="48" alt=""><p><b>CableToMac</b> shows your Android phone's photos and files on your Mac, with just the cable. Free and open source.</p><a class="b f" href="https://github.com/gonzaroman/ConnectAndroidMac/releases/latest/download/CableToMac.dmg">Download for Mac</a></div>
 <h2 id="detect">First, check whether your Mac detects the phone</h2>
 <p>This tells you where to look, and takes a minute:</p>
 <ol><li>Plug the phone into the Mac and unlock it.</li><li>Hold the <b>Option</b> key, open the Apple menu and choose <b>System Information</b>.</li><li>Select <b>USB</b> in the sidebar and look for your phone's name or brand.</li></ol>
@@ -107,7 +110,7 @@ article img{margin-top:28px;border-radius:12px;box-shadow:0 0 0 1px var(--line),
 </article>
 <div class="end"><aside class="get"><h2>Connect your Android phone to your Mac</h2><p>CableToMac shows your photos and files as soon as you plug in the phone.</p>
 <div class="acts"><a class="b f" href="https://github.com/gonzaroman/ConnectAndroidMac/releases/latest/download/CableToMac.dmg">Download for Mac</a><a class="b o" href="./">See how it works</a></div><p class="fine">Free and open source. macOS 14 or later, Apple silicon and Intel.</p></aside>
-<div class="more"><h2>More guides</h2><ul><li><a href="transfer-photos-from-android-to-mac.html">How to transfer photos from Android to Mac with USB</a></li><li><a href="android-only-charging-when-connected-to-mac.html">Android only charging when connected to Mac</a></li></ul></div></div></main>
+<div class="more"><h2>More guides</h2><ul><li><a href="transfer-photos-from-android-to-mac.html">How to transfer photos from Android to Mac with USB</a></li><li><a href="android-only-charging-when-connected-to-mac.html">Android only charging when connected to Mac</a></li><li><a href="transfer-files-from-mac-to-android.html">How to transfer files from Mac to Android</a></li><li><a href="transfer-whatsapp-photos-from-android-to-mac.html">How to transfer WhatsApp photos to a Mac</a></li><li><a href="back-up-android-phone-to-mac.html">How to back up an Android phone to a Mac</a></li></ul></div></div></main>
 <footer><div class="w"><p><a href="https://github.com/gonzaroman/ConnectAndroidMac">GitHub</a><a href="https://github.com/gonzaroman/ConnectAndroidMac/issues">Report a problem</a><a href="https://github.com/gonzaroman/ConnectAndroidMac/blob/main/LICENSE">MIT license</a></p><p>CableToMac is an independent project, not affiliated with Google or Apple. Android is a trademark of Google LLC. Mac is a trademark of Apple Inc.</p></div></footer>
 </body>
 </html>
