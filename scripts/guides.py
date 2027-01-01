@@ -175,4 +175,63 @@ dict(
 <h2>Putting it all on a new phone</h2>
 <p>Sign in with the same Google account when you set up the new phone, and restore the backup. Then copy your files back with <a href="transfer-files-from-mac-to-android.html">the cable, from the Mac to Android</a>.</p>
 """),
+dict(
+    slug="transfer-files-from-android-to-mac", date="2027-01-01",
+    title="How to Transfer Files from Android to Mac: 4 Ways",
+    desc="Transfer files from Android to Mac by USB cable, cloud, Bluetooth or email: which one to choose, how long each takes, and the steps to do it by cable.",
+    h1="How to transfer files from Android to Mac",
+    link="How to transfer files from Android to Mac", about="By cable, cloud or Bluetooth, and when to use each.",
+    body="""
+<p class="lead">The fastest way is a USB cable and an app that can read Android, because Finder can't do it by itself. For one or two small files, the cloud or Bluetooth may be enough. Here are the steps for each.</p>
+<h2>Which way should you choose?</h2>
+<ul><li><b>Many files, videos or whole folders:</b> USB cable.</li><li><b>A document you'll also need elsewhere:</b> the cloud.</li><li><b>A small file, with no cable and no internet:</b> Bluetooth.</li><li><b>A photo or a PDF, just once:</b> email it to yourself.</li></ul>
+<h2>1. With a USB cable</h2>
+<p>It doesn't use the internet, it has no size limit, and it keeps the original quality.</p>
+<ol><li>Install <a href="./#install">CableToMac</a>, our free app for the Mac. You don't install anything on the phone.</li><li>Connect the phone with a cable that carries data, and unlock it.</li><li>Swipe down on the phone, tap the USB notification and choose <b>File transfer</b>.</li><li>In CableToMac, open <b>Files</b>. You'll see the folders of your phone.</li><li>Select what you want and drag it to the desktop or to any folder on your Mac.</li></ol>
+{shot:android-file-manager-for-mac|The files of an Android phone on a Mac, ready to drag to a folder}
+<h3>Where are my files on the phone?</h3>
+<ul><li><b>What you've downloaded:</b> <code>Download</code>.</li><li><b>Photos and videos from the camera:</b> <code>DCIM/Camera</code>.</li><li><b>Screenshots:</b> <code>Pictures/Screenshots</code> or <code>DCIM/Screenshots</code>, depending on the brand.</li><li><b>Documents:</b> <code>Documents</code>.</li><li><b>What you've received on WhatsApp:</b> <a href="transfer-whatsapp-photos-from-android-to-mac.html">it has its own folder</a>.</li></ul>
+<h3>How long does it take?</h3>
+<p>In our test, a 4.4 GB file took about two minutes from a Xiaomi Mi 10 Lite 5G, at 39 MB/s. It depends on the phone and the cable.</p>
+<h2>2. Through the cloud</h2>
+<ol><li>On the phone, open the file, tap <b>Share</b> and save it to your cloud storage.</li><li>On the Mac, open the same service in the browser and download it.</li></ol>
+<p>It works from anywhere, and you keep a copy. For large videos it's slow, because everything goes up to the internet and comes down again, and it uses your storage space and maybe your mobile data.</p>
+<h2>3. By Bluetooth</h2>
+<ol><li>On the Mac, open <b>System Settings → General → Sharing</b> and turn on <b>Bluetooth Sharing</b>.</li><li>Pair the phone with the Mac in the Bluetooth settings.</li><li>On the phone, share the file and choose <b>Bluetooth</b> and then your Mac.</li></ol>
+<p>It's fine for a document or a couple of photos. A long video could take hours.</p>
+<h2>4. By email or chat</h2>
+<p>Send it to yourself and open it on the Mac. It's quick for a PDF. Email services limit the size, often to about 25 MB, and chat apps usually reduce the quality of photos and videos unless you send them as a document.</p>
+<h2>The phone doesn't show up when I connect it</h2>
+<p>It's almost always one of these:</p>
+<ul><li>The phone is <a href="android-only-charging-when-connected-to-mac.html">only charging</a>, and you have to choose “File transfer”.</li><li>The cable carries power but no data.</li><li>There's no app on the Mac that can read Android.</li></ul>
+<p>Here's <a href="android-not-showing-up-on-mac.html">how to find out which one it is</a>.</p>
+<h2>Only the photos, or the other way round?</h2>
+<p>For photos there's an easier way, which copies only the new ones: see <a href="transfer-photos-from-android-to-mac.html">how to transfer photos from Android to Mac with USB</a>. To send files to the phone, see <a href="transfer-files-from-mac-to-android.html">how to transfer files from Mac to Android</a>.</p>
+"""),
+dict(
+    slug="open-android-phone-in-finder", date="2027-01-01",
+    title="How to Open Your Android Phone in Finder on a Mac",
+    desc="Finder doesn't show Android phones. Here's why, and how to make yours appear in the sidebar like a USB drive, to open, copy and save files on it.",
+    h1="How to open an Android phone in Finder",
+    link="How to open an Android phone in Finder", about="Your phone in the sidebar, like a USB drive.",
+    body="""
+<p class="lead">You connect the phone and Finder shows nothing. It isn't a fault in your Mac or in the cable: Finder doesn't understand the way Android shares its files. With a small free app, the phone appears in the sidebar like any USB drive.</p>
+<h2>Why doesn't Finder show Android?</h2>
+<p>A USB drive gives the computer direct access to its files. Android phones don't: they stay in control and hand over the files one by one, with a protocol called MTP. Windows includes it. macOS doesn't, so it needs an app to translate.</p>
+<h2>Make your phone appear in Finder</h2>
+<ol><li>Install <a href="./#install">CableToMac</a> and open it. It's free and needs macOS 14 or later.</li><li>Connect the phone with a USB cable and unlock it.</li><li>On the phone, tap the USB notification and choose <b>File transfer</b>.</li><li>Open a Finder window. Your phone is in the sidebar, under <b>Locations</b>, with its own name.</li></ol>
+<p>You can also click <b>Open in Finder</b> in CableToMac.</p>
+{shot:connect-android-to-mac|An Android phone connected to a Mac in CableToMac, with the Open in Finder button}
+<h2>What you can do from Finder</h2>
+<ul><li>Open a photo or a PDF from the phone without copying it first.</li><li>Copy files in both directions, by dragging or with copy and paste.</li><li>Save directly to the phone from any app, by choosing it in the <b>Save</b> window.</li><li>Create folders, rename and delete.</li></ul>
+<p>Be careful with deleting: files on the phone don't go to the Mac's Trash. They're gone for good.</p>
+<h2>Finder or the app window?</h2>
+<p>Use Finder for everyday files. For photos, the app is more comfortable: it shows them as a gallery sorted by month, and imports only the ones you haven't copied yet.</p>
+<h2>It's not in the sidebar</h2>
+<ul><li><b>Look at CableToMac first.</b> If the phone isn't there either, the problem is the connection: see <a href="android-not-showing-up-on-mac.html">how to fix it</a>.</li><li><b>Check the option.</b> In the settings of CableToMac, <b>Show the phone in Finder</b> must be on.</li><li><b>Show the section.</b> In Finder's sidebar, move the pointer over <b>Locations</b> and click the arrow if it's folded.</li></ul>
+<h2>Before you unplug the cable</h2>
+<p>Wait until the copies finish, and eject the phone with the button next to its name, as you would with a USB drive.</p>
+<h2>Does it work with my phone?</h2>
+<p>It should work with any Android that offers “File transfer”, whether it's a Samsung, a Pixel, a Xiaomi or another brand. We've tested it with two Xiaomi phones. If yours gives you trouble, <a href="https://github.com/gonzaroman/ConnectAndroidMac/issues">tell us which one it is</a>.</p>
+"""),
 ]
