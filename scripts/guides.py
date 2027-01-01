@@ -1,14 +1,16 @@
 """The guides of the website, written by make-site.py. The text is HTML."""
 GUIDES = [
 dict(
-    slug="android-not-showing-up-on-mac", date="2026-12-27",
-    title="Android Not Showing Up on Mac? 6 Ways to Fix It",
-    desc="Your Android phone doesn't show up on your Mac? Find out in a minute if it's the cable, a phone setting or macOS, and fix it step by step.",
-    h1="Android not showing up on your Mac? How to fix it",
-    link="Android not showing up on Mac", about="Find out if it's the cable, a phone setting or macOS.",
+    slug="android-not-showing-up-on-mac", date="2026-12-27", changed="2027-01-01",
+    title="Android Phone Not Showing Up on Mac? 6 Ways to Fix It",
+    desc="Android phone not showing up on your Mac when plugged in? Find out in a minute if it's the cable, a phone setting or macOS, and fix it step by step.",
+    h1="Android phone not showing up on your Mac? How to fix it",
+    link="Android phone not showing up on Mac", about="Find out if it's the cable, a phone setting or macOS.",
     body="""
-<p class="lead">Usually nothing is broken. Finder can't open an Android phone by itself: the phone has to be set to “File transfer”, and the Mac needs an app that can read it. If you have both and still see nothing, it's often the cable.</p>
-<h2 id="detect">First, check whether your Mac detects the phone</h2>
+<p class="lead">If your Android phone is plugged in and your Mac shows nothing, usually nothing is broken. Finder can't open an Android phone by itself: the phone has to be set to “File transfer”, and the Mac needs an app that can read it. If you have both and still see nothing, it's often the cable.</p>
+<h2>Plugged in, but not showing up: what it usually is</h2>
+<ul><li><b>The phone charges and shows a USB notification:</b> it isn't sharing its files yet. Go to fix 3.</li><li><b>It charges, but there's no notification:</b> the cable probably carries only power. Go to fix 1.</li><li><b>It doesn't even charge:</b> it's the cable or the port. Go to fix 1.</li><li><b>“File transfer” is on and Finder is still empty:</b> that's normal on a Mac. Go to fix 4.</li></ul>
+<h2 id="detect">Check whether your Mac detects the phone</h2>
 <p>This tells you where to look, and takes a minute:</p>
 <ol><li>Plug the phone into the Mac and unlock it.</li><li>Hold the <b>Option</b> key, open the Apple menu and choose <b>System Information</b>.</li><li>Select <b>USB</b> in the sidebar and look for your phone's name or brand.</li></ol>
 <p><b>If it's not on the list</b>, the Mac isn't receiving any data. Start with fixes 1 and 2. <b>If it is on the list</b>, the cable works: go straight to fix 3.</p>
